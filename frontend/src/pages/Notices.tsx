@@ -186,6 +186,16 @@ export const Notices: React.FC = () => {
                                 <p className="leading-relaxed whitespace-pre-line">{notice.content || notice.description}</p>
                               </div>
                               <div className="flex justify-end gap-3 pt-2">
+                                {notice.googleDriveUrl && (
+                                  <a
+                                    href={notice.googleDriveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-4 py-2 bg-primary text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-primary-light transition-colors"
+                                  >
+                                    View Document
+                                  </a>
+                                )}
                                 <button
                                   onClick={() => handleToggleNotice(notice._id)}
                                   className="px-5 py-2 border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-bold rounded-lg transition-colors cursor-pointer"
