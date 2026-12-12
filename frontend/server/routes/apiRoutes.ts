@@ -69,6 +69,7 @@ import documentRoutes from './documentRoutes';
 import { verifyFirebaseToken } from '../middlewares/authMiddleware';
 import { isMongoConnected } from '../config/db';
 import { uploadImage } from '../controllers/imageUploadController';
+import { getRateLimitKey } from '../utils/rateLimitKey';
 
 const router = Router();
 
@@ -122,6 +123,7 @@ router.post(
   rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 120,
+    keyGenerator: getRateLimitKey,
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: 'Too many visitor requests, please try again later.' },

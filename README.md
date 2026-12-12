@@ -37,7 +37,7 @@ npm test
 
 ## Vercel
 
-Set the Vercel project Root Directory to `frontend/`. Vercel builds the Vite output and deploys `api/index.ts` plus the API catch-all function. The Vercel rewrites preserve `/api/*` function routing and send other application routes to the SPA. The former root-level Render configuration and standalone server are not part of this deployment.
+Set the Vercel project Root Directory to `frontend/`. Vercel builds the Vite output and deploys `api/index.ts`, `api/[...path].ts`, and the health function. These entry points import the shared cached Express handler from `server/handler.ts`; they do not import one another. The Vercel rewrites route `/api` and `/health` to their functions, keep `/api/*` out of the SPA fallback, and send other application routes to `index.html`. The former root-level Render configuration and standalone server are not part of this deployment.
 
 Configure production and preview variables from `frontend/.env.example` in Vercel's server-side environment settings. Do not upload `.env` or place private values in `VITE_` variables. Only the Firebase web-app configuration is intentionally public.
 
