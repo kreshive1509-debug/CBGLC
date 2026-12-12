@@ -1,10 +1,12 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { Request, Response } from 'express';
-import { getExpressApp } from './index';
+import { handleHealthRequest } from '../server/handler';
 
-export { config } from './index';
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
 
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  req.url = '/health';
-  return (await getExpressApp())(req as Request, res as Response);
+export default function handler(req: IncomingMessage, res: ServerResponse) {
+  return handleHealthRequest(req, res);
 }

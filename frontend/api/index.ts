@@ -1,6 +1,4 @@
-import type { Express, Request, Response } from 'express';
-import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApp } from '../server/server';
+import { handleRequest } from '../server/handler';
 
 export const config = {
   api: {
@@ -8,16 +6,4 @@ export const config = {
   },
 };
 
-let appPromise: Promise<Express> | null = null;
-
-export const getExpressApp = () => {
-  if (!appPromise) {
-    appPromise = createApp();
-  }
-  return appPromise;
-};
-
-export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  const app = await getExpressApp();
-  return app(req as Request, res as Response);
-}
+export default handleRequest;
