@@ -1,7 +1,7 @@
 import { Response } from 'express';
-import { isMongoConnected } from '../config/db';
-import { AuthenticatedRequest } from '../middlewares/authMiddleware';
-import AcademicDocument from '../models/AcademicDocument';
+import { isMongoConnected } from '../config/db.js';
+import { AuthenticatedRequest } from '../middlewares/authMiddleware.js';
+import AcademicDocument from '../models/AcademicDocument.js';
 
 const normalizeDocumentPayload = (input: any = {}) => {
   return {

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { getFirebaseAdmin } from '../config/firebase';
+import { getFirebaseAdmin } from '../config/firebase.js';
 
 export interface AuthenticatedRequest extends Request {
   user?: any;

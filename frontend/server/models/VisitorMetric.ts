@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
-import type { VisitorBucketType } from '../utils/visitor';
+import type { VisitorBucketType } from '../utils/visitor.js';
 
 export interface IVisitorMetric {
   metricType: VisitorBucketType;

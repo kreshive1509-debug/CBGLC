@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
-import { isMongoConnected } from '../config/db';
-import VisitorCounter from '../models/VisitorCounter';
-import VisitorMetric from '../models/VisitorMetric';
-import VisitorSession from '../models/VisitorSession';
-import { getVisitorBucketKeys, hashVisitorToken, readVisitorToken } from '../utils/visitor';
+import { isMongoConnected } from '../config/db.js';
+import VisitorCounter from '../models/VisitorCounter.js';
+import VisitorMetric from '../models/VisitorMetric.js';
+import VisitorSession from '../models/VisitorSession.js';
+import { getVisitorBucketKeys, hashVisitorToken, readVisitorToken } from '../utils/visitor.js';
 
 const COUNTER_KEY = 'global';
 

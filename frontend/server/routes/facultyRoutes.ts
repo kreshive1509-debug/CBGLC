@@ -8,8 +8,8 @@ import {
   toggleFacultyVisibility,
   updateFaculty,
   updateSplashScreenConfig,
-} from '../controllers/facultyController';
-import { verifyFirebaseToken } from '../middlewares/authMiddleware';
+} from '../controllers/facultyController.js';
+import { verifyFirebaseToken } from '../middlewares/authMiddleware.js';
 
 const router = Router();
 

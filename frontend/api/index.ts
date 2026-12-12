@@ -4,4 +4,4 @@ export const config = {
   },
 };
 
-export { handleRequest as default } from '../server/handler';
+export { handleRequest as default } from '../server/handler.js';

@@ -5,7 +5,7 @@ import {
   ImageUploadError,
   isSupportedImageType,
   uploadImageToImgBB,
-} from '../utils/imageUpload';
+} from '../utils/imageUpload.js';
 
 test('accepts supported image MIME types and verifies their file signatures', () => {
   assert.equal(isSupportedImageType('image/jpeg'), true);

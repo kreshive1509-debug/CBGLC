@@ -1,8 +1,8 @@
 import { Response } from 'express';
-import { isMongoConnected } from '../config/db';
-import { AuthenticatedRequest } from '../middlewares/authMiddleware';
-import Faculty, { type IFaculty } from '../models/Faculty';
-import { normalizeFacultyPayload, serializeFacultyRecord } from '../utils/facultyPayload';
+import { isMongoConnected } from '../config/db.js';
+import { AuthenticatedRequest } from '../middlewares/authMiddleware.js';
+import Faculty, { type IFaculty } from '../models/Faculty.js';
+import { normalizeFacultyPayload, serializeFacultyRecord } from '../utils/facultyPayload.js';
 
 const DEFAULT_SPLASH_CONFIG = {
   kind: 'splash' as const,

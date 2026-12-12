@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { storage } from '../utils/storage';
+import { storage } from '../utils/storage.js';
 import nodemailer from 'nodemailer';
 
 export const createEnquiry = async (req: Request, res: Response) => {
@@ -37,7 +37,7 @@ export const createEnquiry = async (req: Request, res: Response) => {
 
     // 1. Google Sheet Integration
     try {
-        const { appendToGoogleSheet } = await import('../utils/googleSheets');
+        const { appendToGoogleSheet } = await import('../utils/googleSheets.js');
         await appendToGoogleSheet([
             date,
             time,

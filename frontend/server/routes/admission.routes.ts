@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { createEnquiry, getAllEnquiries, updateEnquiryStatus } from '../controllers/admission.controller';
+import { createEnquiry, getAllEnquiries, updateEnquiryStatus } from '../controllers/admission.controller.js';
 
 const router = Router();
 

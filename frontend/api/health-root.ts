@@ -4,4 +4,4 @@ export const config = {
   },
 };
 
-export { handleHealthRequest as default } from '../server/handler';
+export { handleHealthRequest as default } from '../server/handler.js';

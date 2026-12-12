@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { storage } from '../utils/storage';
-import { triggerVercelDeployment } from '../utils/vercelDeployment';
+import { storage } from '../utils/storage.js';
+import { triggerVercelDeployment } from '../utils/vercelDeployment.js';
 
 export const getAdmissionSettings = async (req: Request, res: Response) => {
   try {

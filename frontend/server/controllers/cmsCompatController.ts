@@ -1,10 +1,10 @@
 import type { Request, Response } from 'express';
 import mongoose from 'mongoose';
-import { isMongoConnected } from '../config/db';
-import { storage } from '../utils/storage';
-import { triggerVercelDeployment } from '../utils/vercelDeployment';
-import VisitorCounter from '../models/VisitorCounter';
-import _Notice from '../models/Notice';
+import { isMongoConnected } from '../config/db.js';
+import { storage } from '../utils/storage.js';
+import { triggerVercelDeployment } from '../utils/vercelDeployment.js';
+import VisitorCounter from '../models/VisitorCounter.js';
+import _Notice from '../models/Notice.js';
 
 const Notice = _Notice as any;
 

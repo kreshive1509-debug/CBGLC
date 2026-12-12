@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
-import { isMongoConnected } from '../config/db';
-import _Notice from '../models/Notice';
-import Founder from '../models/Founder';
-import Manager from '../models/Manager';
-import Settings from '../models/Settings';
-import AdmissionSettings from '../models/AdmissionSettings';
-import AdmissionEnquiry from '../models/AdmissionEnquiry';
-import GalleryImage from '../models/GalleryImage';
-import Leader from '../models/Leader';
-import ContactMessage from '../models/ContactMessage';
+import { isMongoConnected } from '../config/db.js';
+import _Notice from '../models/Notice.js';
+import Founder from '../models/Founder.js';
+import Manager from '../models/Manager.js';
+import Settings from '../models/Settings.js';
+import AdmissionSettings from '../models/AdmissionSettings.js';
+import AdmissionEnquiry from '../models/AdmissionEnquiry.js';
+import GalleryImage from '../models/GalleryImage.js';
+import Leader from '../models/Leader.js';
+import ContactMessage from '../models/ContactMessage.js';
 
 const Notice = _Notice as any;
 const GalleryImageModel: any = GalleryImage;

@@ -4,10 +4,10 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { rateLimit } from "express-rate-limit";
-import { connectDB } from "./config/db";
-import { initFirebase } from "./config/firebase";
-import apiRoutes from "./routes/apiRoutes";
-import { getRateLimitKey } from "./utils/rateLimitKey";
+import { connectDB } from "./config/db.js";
+import { initFirebase } from "./config/firebase.js";
+import apiRoutes from "./routes/apiRoutes.js";
+import { getRateLimitKey } from "./utils/rateLimitKey.js";
 
 if (process.env.NODE_ENV !== 'production') {
   dotenv.config({ path: path.resolve(process.cwd(), '.env') });

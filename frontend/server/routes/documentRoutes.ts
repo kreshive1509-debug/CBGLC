@@ -6,8 +6,8 @@ import {
   getDocumentById,
   toggleDocumentVisibility,
   updateDocument,
-} from '../controllers/documentController';
-import { verifyFirebaseToken } from '../middlewares/authMiddleware';
+} from '../controllers/documentController.js';
+import { verifyFirebaseToken } from '../middlewares/authMiddleware.js';
 
 const router = Router();
 

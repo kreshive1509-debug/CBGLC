@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import { Request, Response } from 'express';
-import { storage } from '../utils/storage';
+import { storage } from '../utils/storage.js';
 
 const normalizeString = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
 

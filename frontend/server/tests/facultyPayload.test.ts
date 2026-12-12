@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { normalizeFacultyPayload, serializeFacultyRecord } from '../utils/facultyPayload';
-import { normalizeSettingsPayload } from '../utils/storage';
+import { normalizeFacultyPayload, serializeFacultyRecord } from '../utils/facultyPayload.js';
+import { normalizeSettingsPayload } from '../utils/storage.js';
 
 test('maps a replacement faculty photoUrl to the existing photo field', () => {
   const imageUrl = 'https://i.ibb.co/example/replacement-photo.jpg';

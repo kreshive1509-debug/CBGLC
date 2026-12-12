@@ -1,7 +1,7 @@
 import { Response } from 'express';
-import { storage } from '../utils/storage';
-import { AuthenticatedRequest } from '../middlewares/authMiddleware';
-import { triggerVercelDeployment } from '../utils/vercelDeployment';
+import { storage } from '../utils/storage.js';
+import { AuthenticatedRequest } from '../middlewares/authMiddleware.js';
+import { triggerVercelDeployment } from '../utils/vercelDeployment.js';
 
 export const getLeaders = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { getAdmissionSettings, updateAdmissionSettings } from '../controllers/admissionSettings.controller';
-import { verifyFirebaseToken } from '../middlewares/authMiddleware';
+import { getAdmissionSettings, updateAdmissionSettings } from '../controllers/admissionSettings.controller.js';
+import { verifyFirebaseToken } from '../middlewares/authMiddleware.js';
 
 const router = Router();
 

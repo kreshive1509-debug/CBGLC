@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import { getSettings, updateSettings } from '../controllers/settingsController';
-import { getFounder, updateFounder } from '../controllers/founderController';
-import { getManager, updateManager } from '../controllers/managerController';
+import { getSettings, updateSettings } from '../controllers/settingsController.js';
+import { getFounder, updateFounder } from '../controllers/founderController.js';
+import { getManager, updateManager } from '../controllers/managerController.js';
 import {
   getNotices,
   getNoticeById,
@@ -11,7 +11,7 @@ import {
   deleteNotice,
   togglePublishNotice,
   togglePinNotice,
-} from '../controllers/noticeController';
+} from '../controllers/noticeController.js';
 import {
   getGalleryImages,
   getGalleryImageById,
@@ -19,7 +19,7 @@ import {
   updateGalleryImage,
   deleteGalleryImage,
   toggleGalleryImageVisibility,
-} from '../controllers/galleryController';
+} from '../controllers/galleryController.js';
 import {
   getLeaders,
   getLeaderById,
@@ -28,10 +28,10 @@ import {
   deleteLeader,
   toggleLeaderPublish,
   toggleLeaderFeatured,
-} from '../controllers/leaderController';
-import { createEnquiry } from '../controllers/admission.controller';
-import { createContactMessage } from '../controllers/contactController';
-import { getVisitorCount, getVisitorStats, registerVisitor } from '../controllers/visitorController';
+} from '../controllers/leaderController.js';
+import { createEnquiry } from '../controllers/admission.controller.js';
+import { createContactMessage } from '../controllers/contactController.js';
+import { getVisitorCount, getVisitorStats, registerVisitor } from '../controllers/visitorController.js';
 import {
   getHero,
   updateHero,
@@ -61,15 +61,15 @@ import {
   updateNoticeByBody,
   deleteNoticeByBody,
   updateGalleryByBody,
-} from '../controllers/cmsCompatController';
-import admissionRoutes from './admission.routes';
-import admissionSettingsRoutes from './admissionSettings.routes';
-import facultyRoutes from './facultyRoutes';
-import documentRoutes from './documentRoutes';
-import { verifyFirebaseToken } from '../middlewares/authMiddleware';
-import { isMongoConnected } from '../config/db';
-import { uploadImage } from '../controllers/imageUploadController';
-import { getRateLimitKey } from '../utils/rateLimitKey';
+} from '../controllers/cmsCompatController.js';
+import admissionRoutes from './admission.routes.js';
+import admissionSettingsRoutes from './admissionSettings.routes.js';
+import facultyRoutes from './facultyRoutes.js';
+import documentRoutes from './documentRoutes.js';
+import { verifyFirebaseToken } from '../middlewares/authMiddleware.js';
+import { isMongoConnected } from '../config/db.js';
+import { uploadImage } from '../controllers/imageUploadController.js';
+import { getRateLimitKey } from '../utils/rateLimitKey.js';
 
 const router = Router();
 

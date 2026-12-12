@@ -5,7 +5,7 @@ import {
   ImageUploadError,
   isSupportedImageType,
   uploadImageToImgBB,
-} from '../utils/imageUpload';
+} from '../utils/imageUpload.js';
 
 const MAX_IMAGE_SIZE = 3 * 1024 * 1024;
 const upload = multer({
