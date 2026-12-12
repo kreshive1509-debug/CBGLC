@@ -1,12 +1,9 @@
 import { getApps, initializeApp, type App } from 'firebase-admin/app';
 
-let isFirebaseInitialized = false;
 let adminApp: App | null = null;
 
 export const initFirebase = () => {
-  if (isFirebaseInitialized) return true;
-
-  const projectId = process.env.FIREBASE_PROJECT_ID;
+  const projectId = process.env.FIREBASE_PROJECT_ID?.trim();
 
   if (!projectId) {
     console.warn('FIREBASE_PROJECT_ID is not set. Firebase token verification is unavailable.');
@@ -15,8 +12,19 @@ export const initFirebase = () => {
 
   try {
     const existingApps = getApps();
-    adminApp = existingApps[0] ?? initializeApp({ projectId });
-    isFirebaseInitialized = true;
+    const projectApp = existingApps.find((app) => app.options.projectId === projectId);
+
+    if (projectApp) {
+      adminApp = projectApp;
+      return true;
+    }
+
+    if (existingApps.length > 0) {
+      console.error('Firebase Admin is already initialized for a different project.');
+      return false;
+    }
+
+    adminApp = initializeApp({ projectId });
     console.log('✅ Firebase Admin initialized successfully.');
     return true;
   } catch (error) {
@@ -33,8 +41,6 @@ export const initFirebase = () => {
 };
 
 export const getFirebaseAdmin = () => {
-  if (!isFirebaseInitialized) {
-    initFirebase();
-  }
-  return isFirebaseInitialized ? adminApp : null;
+  if (adminApp) return adminApp;
+  return initFirebase() ? adminApp : null;
 };

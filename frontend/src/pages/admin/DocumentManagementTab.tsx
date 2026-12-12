@@ -5,7 +5,7 @@ import { apiFetch, safeJson } from '../../utils/http';
 import { Plus, Edit, Trash2, Save, AlertCircle, BookOpen, Loader2 } from 'lucide-react';
 
 export function DocumentManagementTab() {
-  const { token } = useAdminAuth();
+  const { getFreshToken } = useAdminAuth();
   const [documents, setDocuments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -13,6 +13,12 @@ export function DocumentManagementTab() {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const getAuthHeaders = async () => {
+    const freshToken = await getFreshToken();
+    if (!freshToken) throw new Error('Your session has expired. Please sign in again.');
+    return { Authorization: `Bearer ${freshToken}` };
+  };
 
   const [formData, setFormData] = useState({
     title: '',
@@ -97,7 +103,7 @@ export function DocumentManagementTab() {
         method,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify(payload)
       }, 'DocumentTab submit');
@@ -124,7 +130,7 @@ export function DocumentManagementTab() {
     try {
       const res = await apiFetch(apiUrl(`/api/documents/${id}`), {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: await getAuthHeaders()
       }, 'DocumentTab delete');
 
       if (res.ok) {
@@ -148,7 +154,7 @@ export function DocumentManagementTab() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify({ isVisible: !current })
       }, 'DocumentTab toggle');

@@ -15,12 +15,18 @@ import {
 } from 'lucide-react';
 
 export function AdmissionEnquiries() {
-  const { token, logout } = useAdminAuth();
+  const { getFreshToken, logout } = useAdminAuth();
   const navigate = useNavigate();
   const [enquiries, setEnquiries] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
+
+  const getAuthHeaders = async () => {
+    const freshToken = await getFreshToken();
+    if (!freshToken) throw new Error('Your session has expired. Please sign in again.');
+    return { Authorization: `Bearer ${freshToken}` };
+  };
 
   useEffect(() => {
     fetchEnquiries();
@@ -29,7 +35,7 @@ export function AdmissionEnquiries() {
   const fetchEnquiries = async () => {
     try {
       const res = await apiFetch(apiUrl('/api/enquiries'), {
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: await getAuthHeaders()
       }, 'AdmissionEnquiries');
       const data = await safeJson<any[]>(res, 'AdmissionEnquiries fetch');
       setEnquiries(data);
@@ -46,7 +52,7 @@ export function AdmissionEnquiries() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify({ status })
       }, 'AdmissionEnquiries');

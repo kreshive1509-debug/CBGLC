@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 
 export function FacultyManagementTab() {
-  const { token } = useAdminAuth();
+  const { getFreshToken } = useAdminAuth();
   const [faculties, setFaculties] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -15,6 +15,12 @@ export function FacultyManagementTab() {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const getAuthHeaders = async () => {
+    const freshToken = await getFreshToken();
+    if (!freshToken) throw new Error('Your session has expired. Please sign in again.');
+    return { Authorization: `Bearer ${freshToken}` };
+  };
 
   const [formData, setFormData] = useState({
     name: '',
@@ -99,7 +105,7 @@ export function FacultyManagementTab() {
         method,
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify(payload)
       }, 'FacultyTab submit');
@@ -133,7 +139,7 @@ export function FacultyManagementTab() {
     try {
       const res = await apiFetch(apiUrl(`/api/faculties/${id}`), {
         method: 'DELETE',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: await getAuthHeaders()
       }, 'FacultyTab delete');
 
       if (res.ok) {
@@ -157,7 +163,7 @@ export function FacultyManagementTab() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify({ isVisible: !current })
       }, 'FacultyTab toggle');

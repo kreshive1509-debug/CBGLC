@@ -6,11 +6,17 @@ import { apiFetch, safeJson } from '../../utils/http';
 import { Save, Database, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export function AdmissionManagement() {
-  const { token } = useAdminAuth();
+  const { getFreshToken } = useAdminAuth();
   const { refreshData } = useData();
   const [settings, setSettings] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [dbStatus, setDbStatus] = useState<any>(null);
+
+  const getAuthHeaders = async () => {
+    const freshToken = await getFreshToken();
+    if (!freshToken) throw new Error('Your session has expired. Please sign in again.');
+    return { Authorization: `Bearer ${freshToken}` };
+  };
 
   useEffect(() => {
     fetchSettings();
@@ -30,7 +36,7 @@ export function AdmissionManagement() {
   const fetchSettings = async () => {
     try {
       const res = await apiFetch(apiUrl('/api/admission-settings'), {
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: await getAuthHeaders()
       }, 'AdmissionManagement');
       const data = await safeJson<any>(res, 'AdmissionManagement fetch settings');
       setSettings(data);
@@ -49,7 +55,7 @@ export function AdmissionManagement() {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify(settings)
       }, 'AdmissionManagement');

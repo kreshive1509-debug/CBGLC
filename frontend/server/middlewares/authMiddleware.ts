@@ -51,8 +51,12 @@ export const verifyFirebaseToken = async (
       const decodedToken = await getAuth(admin).verifyIdToken(token);
       req.user = decodedToken;
       next();
-    } catch (authError: any) {
-      console.error('Firebase token verification failed');
+    } catch (authError: unknown) {
+      const code =
+        authError && typeof authError === 'object' && 'code' in authError
+          ? String(authError.code)
+          : 'unknown';
+      console.error('Firebase token verification failed', { code });
       res.status(401).json({ error: 'Unauthorized: Invalid Firebase ID Token' });
     }
   } catch (error: any) {

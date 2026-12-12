@@ -175,16 +175,12 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
 
     if (auth?.currentUser) {
-      try {
-        const freshToken = await auth.currentUser.getIdToken(true);
-        setToken(freshToken);
-        return freshToken;
-      } catch (err) {
-        console.error('Failed to refresh Firebase token:', err);
-      }
+      const freshToken = await auth.currentUser.getIdToken(true);
+      setToken(freshToken);
+      return freshToken;
     }
 
-    return token;
+    return null;
   };
 
   return (

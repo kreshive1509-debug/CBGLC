@@ -64,7 +64,7 @@ const resolveMembership = (leader: any) => {
 };
 
 export function LeadershipManagement({ notify }: { notify: (msg: string, isError?: boolean) => void }) {
-  const { token } = useAdminAuth();
+  const { getFreshToken } = useAdminAuth();
   const [leaders, setLeaders] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
@@ -73,6 +73,12 @@ export function LeadershipManagement({ notify }: { notify: (msg: string, isError
   const [editingLeader, setEditingLeader] = useState<any | null>(null);
   const [formData, setFormData] = useState(DEFAULT_LEADER_FORM);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  const getAuthHeaders = async () => {
+    const freshToken = await getFreshToken();
+    if (!freshToken) throw new Error('Your session has expired. Please sign in again.');
+    return { Authorization: `Bearer ${freshToken}` };
+  };
 
   const fetchLeaders = async () => {
     setIsLoading(true);
@@ -159,7 +165,7 @@ export function LeadershipManagement({ notify }: { notify: (msg: string, isError
         method,
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify(payload)
       }, 'LeadershipManagement');
@@ -188,7 +194,7 @@ export function LeadershipManagement({ notify }: { notify: (msg: string, isError
     try {
       const res = await apiFetch(apiUrl(`/api/leaders/${confirmDeleteId}`), {
         method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` }
+        headers: await getAuthHeaders()
       }, 'LeadershipManagement');
       const data = await safeJson<any>(res, 'LeadershipManagement deleteLeader');
       if (!res.ok) {
@@ -212,7 +218,7 @@ export function LeadershipManagement({ notify }: { notify: (msg: string, isError
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify({ published: !leader.published })
       }, 'LeadershipManagement');
@@ -238,7 +244,7 @@ export function LeadershipManagement({ notify }: { notify: (msg: string, isError
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
+          ...(await getAuthHeaders())
         },
         body: JSON.stringify({ ...leader, displayOrder: newOrder })
       }, 'LeadershipManagement');

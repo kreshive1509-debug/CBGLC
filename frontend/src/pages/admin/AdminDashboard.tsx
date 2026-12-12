@@ -40,7 +40,7 @@ import { apiFetch, safeJson } from '../../utils/http';
 import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 
 export function AdminDashboard() {
-  const { user, token, logout, isSimulated } = useAdminAuth();
+  const { user, getFreshToken, logout, isSimulated } = useAdminAuth();
   const { settings, founder, manager, notices, isLoading: isDataContextLoading, refreshData } = useData();
   const navigate = useNavigate();
 
@@ -204,10 +204,14 @@ export function AdminDashboard() {
   };
 
   // HEADER UTILS FOR API CALLS
-  const getAuthHeaders = () => ({
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${token}`
-  });
+  const getAuthHeaders = async () => {
+    const freshToken = await getFreshToken();
+    if (!freshToken) throw new Error('Your session has expired. Please sign in again.');
+    return {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${freshToken}`
+    };
+  };
 
   // --- SAVE LEADERSHIP MESSAGES ---
   const saveFounder = async (e: React.FormEvent) => {
@@ -216,7 +220,7 @@ export function AdminDashboard() {
     try {
       const res = await apiFetch(apiUrl('/api/founder'), {
         method: 'PUT',
-        headers: getAuthHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(founderForm)
       }, 'AdminDashboard');
       if (res.ok) {
@@ -239,7 +243,7 @@ export function AdminDashboard() {
     try {
       const res = await apiFetch(apiUrl('/api/manager'), {
         method: 'PUT',
-        headers: getAuthHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(managerForm)
       }, 'AdminDashboard');
       if (res.ok) {
@@ -269,7 +273,7 @@ export function AdminDashboard() {
 
       const res = await apiFetch(apiUrl('/api/settings'), {
         method: 'PUT',
-        headers: getAuthHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(mergedPayload)
       }, 'AdminDashboard');
       if (res.ok) {
@@ -298,7 +302,7 @@ export function AdminDashboard() {
     try {
       const res = await apiFetch(apiUrl(`/api/notices/${id}`), {
         method: 'DELETE',
-        headers: getAuthHeaders()
+        headers: await getAuthHeaders()
       }, 'AdminDashboard');
       
       const data = await safeJson<any>(res, 'AdminDashboard deleteNotice');
@@ -323,7 +327,7 @@ export function AdminDashboard() {
     try {
       const res = await apiFetch(apiUrl(`/api/notices/${id}/publish`), {
         method: 'PATCH',
-        headers: getAuthHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify({ published: !currentPublished })
       }, 'AdminDashboard');
       if (res.ok) {
@@ -339,7 +343,7 @@ export function AdminDashboard() {
     try {
       const res = await apiFetch(apiUrl(`/api/notices/${id}/pin`), {
         method: 'PATCH',
-        headers: getAuthHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify({ pinned: !currentPinned })
       }, 'AdminDashboard');
       if (res.ok) {
@@ -394,7 +398,7 @@ export function AdminDashboard() {
 
       const res = await apiFetch(endpoint, {
         method,
-        headers: getAuthHeaders(),
+        headers: await getAuthHeaders(),
         body: JSON.stringify(noticeForm)
       }, 'AdminDashboard');
 
