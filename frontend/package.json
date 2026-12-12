@@ -10,6 +10,7 @@
     "dev": "vite",
     "sitemap": "tsx scripts/generate-sitemap.ts",
     "build": "npm run sitemap && vite build",
+    "postinstall": "patch-package",
     "preview": "vite preview",
     "lint": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json",
     "test": "tsx --test server/tests/*.test.ts"
@@ -45,6 +46,7 @@
     "@types/react-router-dom": "^5.3.3",
     "@vitejs/plugin-react": "^5.0.4",
     "autoprefixer": "^10.4.21",
+    "patch-package": "^8.0.1",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
