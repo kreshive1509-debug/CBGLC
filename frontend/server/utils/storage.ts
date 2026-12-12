@@ -49,12 +49,15 @@ const normalizeCourseEntry = (course: any, index: number) => ({
   applyButtonText: course?.applyButtonText || 'Apply Now',
 });
 
-const normalizeSettingsPayload = (updateData: any) => ({
-  ...updateData,
-  courses: Array.isArray(updateData?.courses)
-    ? updateData.courses.map((course: any, index: number) => normalizeCourseEntry(course, index))
-    : updateData?.courses,
-});
+export const normalizeSettingsPayload = (updateData: any) => {
+  const normalizedUpdate = { ...updateData };
+  if (Array.isArray(updateData?.courses)) {
+    normalizedUpdate.courses = updateData.courses.map((course: any, index: number) => normalizeCourseEntry(course, index));
+  } else {
+    delete normalizedUpdate.courses;
+  }
+  return normalizedUpdate;
+};
 
 const normalizeLeaderRecord = (leader: any) => {
   const fullName = String(leader?.fullName || leader?.name || '').trim();

@@ -1,4 +1,3 @@
-import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import express from "express";
@@ -9,56 +8,23 @@ import { connectDB } from "./config/db";
 import { initFirebase } from "./config/firebase";
 import apiRoutes from "./routes/apiRoutes";
 
-const envFiles = [
-  path.resolve(process.cwd(), '.env'),
-  path.resolve(process.cwd(), '..', '.env'),
-];
-
-for (const envFile of envFiles) {
-  if (fs.existsSync(envFile)) {
-    dotenv.config({ path: envFile });
-  }
+if (process.env.NODE_ENV !== 'production') {
+  dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 }
-
-const secretEnvPatterns = [/secret/i, /token/i, /key/i, /pass/i, /pwd/i, /private/i, /uri/i, /cert/i];
-const getSafeEnvSummary = () => {
-  const summary: Record<string, string> = {};
-
-  for (const [key, value] of Object.entries(process.env)) {
-    if (!value) {
-      summary[key] = '(empty)';
-      continue;
-    }
-
-    if (secretEnvPatterns.some((pattern) => pattern.test(key))) {
-      summary[key] = '[redacted]';
-      continue;
-    }
-
-    summary[key] = value;
-  }
-
-  return summary;
-};
 
 const logRequestDetails = (req: express.Request, _res: express.Response, next: express.NextFunction) => {
   console.log(`[request] Origin=${req.headers.origin || 'none'} Method=${req.method} Path=${req.originalUrl}`);
   next();
 };
 
-async function startServer() {
+export async function createApp(): Promise<express.Express> {
   const app = express();
-  const PORT = Number(process.env.PORT || 3000);
   const isProduction = process.env.NODE_ENV === 'production';
 
-  console.log('[startup] Loaded FRONTEND_URL:', process.env.FRONTEND_URL || '(not set)');
-  console.log('[startup] Loaded APP_URL:', process.env.APP_URL || '(not set)');
-  console.log('[startup] Loaded CORS_ORIGIN:', process.env.CORS_ORIGIN || '(not set)');
-  console.log('[startup] Loaded safe environment variables:', JSON.stringify(getSafeEnvSummary(), null, 2));
-
   const defaultOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
     'https://cbglc.vercel.app',
-    'https://cbglc-0twr.onrender.com',
   ];
   const allowedOrigins = new Set(
     [...defaultOrigins, process.env.FRONTEND_URL, process.env.APP_URL, process.env.CORS_ORIGIN]
@@ -133,7 +99,5 @@ async function startServer() {
     console.error('[server] Unhandled error:', err);
     res.status(500).json({ error: 'Internal Server Error' });
   });
-  app.listen(PORT, '0.0.0.0', () => console.log(`Server listening on port ${PORT}`));
+  return app;
 }
-
-startServer().catch(() => { console.error('Failed to start server'); process.exit(1); });

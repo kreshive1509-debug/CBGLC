@@ -56,6 +56,7 @@ export const createLeader = async (req: AuthenticatedRequest, res: Response): Pr
       fullName,
       designation,
       membership,
+      photoUrl: typeof req.body.photoUrl === 'string' ? req.body.photoUrl : '',
       editorialMessage,
       published: published ?? true,
       displayOrder: typeof displayOrder === 'number' ? displayOrder : 0
@@ -104,6 +105,7 @@ export const updateLeader = async (req: AuthenticatedRequest, res: Response): Pr
       fullName,
       designation,
       membership,
+      photoUrl: typeof req.body.photoUrl === 'string' ? req.body.photoUrl : existingLeader.photoUrl || '',
       editorialMessage,
       published: published ?? true,
       displayOrder: typeof displayOrder === 'number' ? displayOrder : existingLeader.displayOrder

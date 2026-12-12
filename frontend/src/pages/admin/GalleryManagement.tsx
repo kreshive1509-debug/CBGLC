@@ -3,6 +3,7 @@ import { useAdminAuth } from '../../context/AdminAuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { apiUrl } from '../../utils/api';
 import { apiFetch, safeJson } from '../../utils/http';
+import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 import {
   Plus,
   Search,
@@ -266,7 +267,7 @@ export function GalleryManagement({ notify }: GalleryManagementProps) {
             <div>
               <p className="text-xs uppercase tracking-widest text-gold font-bold mb-2">Gallery Management</p>
               <h3 className="text-xl font-extrabold text-slate-900">Add and manage image assets</h3>
-              <p className="text-sm text-slate-500 mt-1">Use direct ImgBB URLs only. Images are stored as metadata only.</p>
+              <p className="text-sm text-slate-500 mt-1">Paste an image URL or upload an image from your computer.</p>
             </div>
             <button
               onClick={resetForm}
@@ -280,14 +281,11 @@ export function GalleryManagement({ notify }: GalleryManagementProps) {
           <form onSubmit={saveImage} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Image URL (ImgBB direct link)</label>
-                <input
-                  type="url"
+                <ImageUrlInput
+                  label="Image URL"
                   value={formData.url}
-                  onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                  placeholder="https://i.ibb.co/.../image.jpg"
-                  className="w-full px-4 py-3 border border-slate-200 rounded-2xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  required
+                  onChange={(url) => setFormData((current) => ({ ...current, url }))}
+                  inputClassName="w-full px-4 py-3 border border-slate-200 rounded-2xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <div className="space-y-1">

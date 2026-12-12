@@ -2,6 +2,7 @@ import { Response } from 'express';
 import { isMongoConnected } from '../config/db';
 import { AuthenticatedRequest } from '../middlewares/authMiddleware';
 import Faculty from '../models/Faculty';
+import { normalizeFacultyPayload, serializeFacultyRecord } from '../utils/facultyPayload';
 
 const DEFAULT_SPLASH_CONFIG = {
   kind: 'splash' as const,
@@ -14,43 +15,6 @@ const DEFAULT_SPLASH_CONFIG = {
   overlayColor: 'rgba(2, 6, 23, 0.78)',
   overlayOpacity: 0.78,
   maxDuration: 5000,
-};
-
-const normalizeFacultyPayload = (input: any = {}) => {
-  const expertise = Array.isArray(input.expertise)
-    ? input.expertise
-        .map((item: any) => String(item ?? '').trim())
-        .filter(Boolean)
-    : String(input.expertise ?? '')
-        .split(',')
-        .map((item: string) => item.trim())
-        .filter(Boolean);
-
-  return {
-    kind: input.kind === 'splash' ? 'splash' : 'faculty',
-    name: String(input.name ?? '').trim(),
-    designation: String(input.designation ?? '').trim(),
-    qualification: String(input.qualification ?? '').trim(),
-    department: String(input.department ?? '').trim(),
-    experience: String(input.experience ?? '').trim(),
-    description: String(input.description ?? '').trim(),
-    expertise,
-    photo: String(input.photo ?? '').trim(),
-    email: String(input.email ?? '').trim(),
-    linkedin: String(input.linkedin ?? '').trim(),
-    website: String(input.website ?? '').trim(),
-    displayOrder: Number.isFinite(Number(input.displayOrder)) ? Number(input.displayOrder) : 0,
-    isVisible: typeof input.isVisible === 'boolean' ? input.isVisible : true,
-    enabled: typeof input.enabled === 'boolean' ? input.enabled : true,
-    backgroundImage: String(input.backgroundImage ?? '').trim(),
-    logo: String(input.logo ?? '').trim(),
-    heading: String(input.heading ?? '').trim(),
-    subheading: String(input.subheading ?? '').trim(),
-    loadingText: String(input.loadingText ?? '').trim(),
-    overlayColor: String(input.overlayColor ?? '').trim(),
-    overlayOpacity: Number.isFinite(Number(input.overlayOpacity)) ? Number(input.overlayOpacity) : 0.78,
-    maxDuration: Number.isFinite(Number(input.maxDuration)) ? Number(input.maxDuration) : 5000,
-  };
 };
 
 const toPlain = (value: any) => {
@@ -66,7 +30,7 @@ export const getFaculties = async (_req: AuthenticatedRequest, res: Response): P
     }
 
     const faculties = await Faculty.find({ kind: 'faculty' }).sort({ displayOrder: 1, createdAt: 1, _id: 1 }).lean();
-    res.status(200).json({ faculties });
+    res.status(200).json({ faculties: faculties.map(serializeFacultyRecord) });
   } catch (error: any) {
     console.error('Error fetching faculties:', error);
     res.status(500).json({ error: 'Internal Server Error', message: 'Unable to fetch faculties.' });
@@ -86,7 +50,7 @@ export const getFacultyById = async (req: AuthenticatedRequest, res: Response): 
       return;
     }
 
-    res.status(200).json({ faculty });
+    res.status(200).json({ faculty: serializeFacultyRecord(faculty) });
   } catch (error: any) {
     console.error('Error fetching faculty by id:', error);
     res.status(500).json({ error: 'Internal Server Error', message: 'Unable to fetch faculty.' });
@@ -107,7 +71,7 @@ export const createFaculty = async (req: AuthenticatedRequest, res: Response): P
     }
 
     const faculty = await Faculty.create({ ...payload, kind: 'faculty' });
-    res.status(201).json({ success: true, faculty: toPlain(faculty) });
+    res.status(201).json({ success: true, faculty: serializeFacultyRecord(faculty) });
   } catch (error: any) {
     console.error('Error creating faculty:', error);
     res.status(500).json({ error: 'Internal Server Error', message: 'Unable to create faculty.' });
@@ -127,7 +91,7 @@ export const updateFaculty = async (req: AuthenticatedRequest, res: Response): P
       return;
     }
 
-    const payload = normalizeFacultyPayload(req.body);
+    const payload = normalizeFacultyPayload(req.body, existing.toObject());
     if (!payload.name || !payload.designation) {
       res.status(400).json({ error: 'Validation Error: Name and designation are required' });
       return;
@@ -135,7 +99,7 @@ export const updateFaculty = async (req: AuthenticatedRequest, res: Response): P
 
     Object.assign(existing, payload, { kind: 'faculty' });
     await existing.save();
-    res.status(200).json({ success: true, faculty: toPlain(existing) });
+    res.status(200).json({ success: true, faculty: serializeFacultyRecord(existing) });
   } catch (error: any) {
     console.error('Error updating faculty:', error);
     res.status(500).json({ error: 'Internal Server Error', message: 'Unable to update faculty.' });
@@ -177,7 +141,7 @@ export const toggleFacultyVisibility = async (req: AuthenticatedRequest, res: Re
 
     faculty.isVisible = typeof req.body?.isVisible === 'boolean' ? req.body.isVisible : !faculty.isVisible;
     await faculty.save();
-    res.status(200).json({ success: true, faculty: toPlain(faculty) });
+    res.status(200).json({ success: true, faculty: serializeFacultyRecord(faculty) });
   } catch (error: any) {
     console.error('Error toggling faculty visibility:', error);
     res.status(500).json({ error: 'Internal Server Error', message: 'Unable to update faculty visibility.' });
@@ -207,23 +171,29 @@ export const updateSplashScreenConfig = async (req: AuthenticatedRequest, res: R
       return;
     }
 
-    const payload = normalizeFacultyPayload(req.body);
+    let splash = await Faculty.findOne({ kind: 'splash' });
+    const existing = splash?.toObject() ?? {};
+    const payload = normalizeFacultyPayload(req.body, existing);
     const nextConfig = {
       ...DEFAULT_SPLASH_CONFIG,
+      ...existing,
       ...payload,
       kind: 'splash' as const,
-      enabled: typeof req.body?.enabled === 'boolean' ? req.body.enabled : DEFAULT_SPLASH_CONFIG.enabled,
-      backgroundImage: String(req.body?.backgroundImage ?? '').trim(),
-      logo: String(req.body?.logo ?? '').trim(),
-      heading: String(req.body?.heading ?? '').trim(),
-      subheading: String(req.body?.subheading ?? '').trim(),
-      loadingText: String(req.body?.loadingText ?? '').trim(),
-      overlayColor: String(req.body?.overlayColor ?? '').trim(),
-      overlayOpacity: Number.isFinite(Number(req.body?.overlayOpacity)) ? Number(req.body?.overlayOpacity) : DEFAULT_SPLASH_CONFIG.overlayOpacity,
-      maxDuration: Number.isFinite(Number(req.body?.maxDuration)) ? Number(req.body?.maxDuration) : DEFAULT_SPLASH_CONFIG.maxDuration,
+      enabled: typeof req.body?.enabled === 'boolean' ? req.body.enabled : existing.enabled ?? DEFAULT_SPLASH_CONFIG.enabled,
+      backgroundImage: String(req.body?.backgroundImage ?? existing.backgroundImage ?? DEFAULT_SPLASH_CONFIG.backgroundImage).trim(),
+      logo: String(req.body?.logo ?? existing.logo ?? DEFAULT_SPLASH_CONFIG.logo).trim(),
+      heading: String(req.body?.heading ?? existing.heading ?? DEFAULT_SPLASH_CONFIG.heading).trim(),
+      subheading: String(req.body?.subheading ?? existing.subheading ?? DEFAULT_SPLASH_CONFIG.subheading).trim(),
+      loadingText: String(req.body?.loadingText ?? existing.loadingText ?? DEFAULT_SPLASH_CONFIG.loadingText).trim(),
+      overlayColor: String(req.body?.overlayColor ?? existing.overlayColor ?? DEFAULT_SPLASH_CONFIG.overlayColor).trim(),
+      overlayOpacity: Number.isFinite(Number(req.body?.overlayOpacity ?? existing.overlayOpacity))
+        ? Number(req.body?.overlayOpacity ?? existing.overlayOpacity)
+        : DEFAULT_SPLASH_CONFIG.overlayOpacity,
+      maxDuration: Number.isFinite(Number(req.body?.maxDuration ?? existing.maxDuration))
+        ? Number(req.body?.maxDuration ?? existing.maxDuration)
+        : DEFAULT_SPLASH_CONFIG.maxDuration,
     };
 
-    let splash = await Faculty.findOne({ kind: 'splash' });
     if (!splash) {
       splash = new Faculty(nextConfig);
     } else {

@@ -1,21 +1,18 @@
-type ApiRequestContext = {
-  component: string;
-  url: string;
-  method: string;
-};
-
-const buildLogPrefix = ({ component, method, url }: ApiRequestContext) => `[API:${component}] ${method} ${url}`;
+/// <reference types="vite/client" />
 
 export const apiFetch = async (url: string, init: RequestInit = {}, component = 'Unknown') => {
   const method = (init.method || 'GET').toUpperCase();
-  console.info(buildLogPrefix({ component, method, url }));
+  const isDevelopment = import.meta.env.MODE === 'development';
   try {
     const response = await fetch(url, init);
-    const contentType = response.headers.get('content-type') || 'unknown content-type';
-    console.info(`[API:${component}] ${method} ${url} -> ${response.status} ${contentType}`);
+    if (!response.ok && isDevelopment) {
+      console.warn(`[API:${component}] ${method} ${url} -> HTTP ${response.status}`);
+    }
     return response;
   } catch (error) {
-    console.warn(`[API:${component}] ${method} ${url} -> network error`, error);
+    if (isDevelopment) {
+      console.error(`[API:${component}] ${method} ${url} -> network error`, error);
+    }
     throw error;
   }
 };

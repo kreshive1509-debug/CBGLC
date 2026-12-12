@@ -32,12 +32,16 @@ export const updateFounder = async (req: AuthenticatedRequest, res: Response): P
       return;
     }
 
-    const updatedFounder = await storage.updateFounder({
+    const updateData: Record<string, unknown> = {
       name,
       designation,
-      message,
-      googleDrivePhotoUrl: googleDrivePhotoUrl || ''
-    });
+      message
+    };
+    if (typeof googleDrivePhotoUrl === 'string') {
+      updateData.googleDrivePhotoUrl = googleDrivePhotoUrl;
+    }
+
+    const updatedFounder = await storage.updateFounder(updateData);
 
     const deploymentTriggered = storage.isMongoConnected()
       ? await triggerVercelDeployment('Founder Message')

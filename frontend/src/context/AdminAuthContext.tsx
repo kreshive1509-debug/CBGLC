@@ -9,6 +9,7 @@ interface AdminAuthContextType {
   isAuthenticated: boolean;
   isFirebaseConfigured: boolean;
   isProduction: boolean;
+  canSimulateLogin: boolean;
   isLoading: boolean;
   error: string | null;
   login: (email: string, password: string) => Promise<any>;
@@ -41,6 +42,12 @@ const hasConfig = Boolean(
 
 // Enforce production mode check
 const isProduction = Boolean(metaEnv.PROD);
+const isLocalDevelopment = Boolean(
+  metaEnv.DEV &&
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1', '::1', '[::1]'].includes(window.location.hostname)
+);
+const canSimulateLogin = isLocalDevelopment && metaEnv.VITE_ENABLE_AUTH_SIMULATION === 'true';
 
 let auth: any = null;
 
@@ -67,12 +74,16 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const simUser = sessionStorage.getItem('simulated_admin_user');
     const simToken = sessionStorage.getItem('simulated_admin_token');
     
-    if (simUser && simToken) {
+    if (simUser && simToken && canSimulateLogin) {
       setUser(JSON.parse(simUser));
       setToken(simToken);
       setIsSimulated(true);
       setIsLoading(false);
       return;
+    }
+    if (simUser || simToken) {
+      sessionStorage.removeItem('simulated_admin_user');
+      sessionStorage.removeItem('simulated_admin_token');
     }
 
     if (auth) {
@@ -104,7 +115,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const login = async (email: string, password: string) => {
     setError(null);
     if (!hasConfig || !auth) {
-      throw new Error('Firebase is not configured yet. Please configure the environment variables or use the Bypass / Simulation login for preview purposes.');
+      throw new Error('Firebase is not configured. Check the client-side Firebase environment variables and restart the frontend.');
     }
 
     try {
@@ -136,8 +147,8 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   };
 
   const simulateLogin = () => {
-    if (isProduction) {
-      setError('Simulated login is not allowed in production mode.');
+    if (!canSimulateLogin) {
+      setError('Simulation login is only available when explicitly enabled on localhost during development.');
       return;
     }
     setError(null);
@@ -185,6 +196,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         isAuthenticated: !!user,
         isFirebaseConfigured: hasConfig,
         isProduction,
+        canSimulateLogin,
         isLoading,
         error,
         login,

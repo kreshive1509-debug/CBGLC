@@ -19,15 +19,15 @@ export const verifyFirebaseToken = async (
 
     const token = authHeader.split('Bearer ')[1];
 
-    // Check for local simulation token when firebase is not configured
     const admin = getFirebaseAdmin();
-    const isProduction = process.env.NODE_ENV === 'production';
     const hasFirebaseConfig = !!process.env.FIREBASE_PROJECT_ID;
+    const isLocalDevelopment =
+      process.env.NODE_ENV === 'development' &&
+      process.env.ENABLE_AUTH_SIMULATION === 'true' &&
+      ['localhost', '127.0.0.1', '::1'].includes(req.hostname);
 
-    if (!admin || token === 'mock_admin_token') {
-      // Only allow simulation if NOT in production AND no real firebase config is detected
-      if (!isProduction && !hasFirebaseConfig && token === 'mock_admin_token') {
-        // Allow simulated admin
+    if (token === 'mock_admin_token') {
+      if (!admin && !hasFirebaseConfig && isLocalDevelopment) {
         req.user = {
           uid: 'simulated_admin_uid',
           email: 'admin@cbglawcollege.edu.in',
@@ -37,11 +37,8 @@ export const verifyFirebaseToken = async (
         next();
         return;
       }
-      
-      if (token === 'mock_admin_token') {
-        res.status(401).json({ error: 'Unauthorized: Simulation token not allowed in production mode' });
-        return;
-      }
+      res.status(401).json({ error: 'Unauthorized: Simulation token is not allowed' });
+      return;
     }
 
     if (!admin) {

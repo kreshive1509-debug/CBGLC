@@ -3,6 +3,7 @@ import { useAdminAuth } from '../../context/AdminAuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { apiUrl } from '../../utils/api';
 import { apiFetch, safeJson } from '../../utils/http';
+import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 import {
   Plus,
   Search,
@@ -26,17 +27,12 @@ const DEFAULT_LEADER_FORM = {
   displayOrder: 0
 };
 
-const buildLegacyLeaderPayload = (formData: typeof DEFAULT_LEADER_FORM, existingLeader?: any) => {
+const buildLegacyLeaderPayload = (formData: typeof DEFAULT_LEADER_FORM) => {
   const fullName = String(formData.fullName || '').trim();
   const designation = String(formData.designation || '').trim();
   const membership = String(formData.membership || '').trim();
   const photoUrl = String(formData.photoUrl || '').trim();
   const editorialMessage = String(formData.editorialMessage || '').trim();
-
-  const legacyPhotoUrl =
-    (existingLeader?.photoUrl && String(existingLeader.photoUrl).trim()) ||
-    photoUrl ||
-    `https://placeholder.local/leader-${encodeURIComponent(fullName.toLowerCase() || 'member')}`;
 
   const legacyMessage =
     editorialMessage ||
@@ -46,7 +42,7 @@ const buildLegacyLeaderPayload = (formData: typeof DEFAULT_LEADER_FORM, existing
     fullName,
     designation,
     membership,
-    photoUrl: legacyPhotoUrl,
+    photoUrl,
     editorialMessage: legacyMessage,
     published: formData.published,
     displayOrder: formData.displayOrder,
@@ -158,7 +154,7 @@ export function LeadershipManagement({ notify }: { notify: (msg: string, isError
     try {
       const endpoint = editingLeader ? apiUrl(`/api/leaders/${editingLeader._id}`) : apiUrl('/api/leaders');
       const method = editingLeader ? 'PUT' : 'POST';
-      const payload = buildLegacyLeaderPayload(formData, editingLeader);
+      const payload = buildLegacyLeaderPayload(formData);
       const res = await apiFetch(endpoint, {
         method,
         headers: {
@@ -314,6 +310,12 @@ export function LeadershipManagement({ notify }: { notify: (msg: string, isError
                 required
               />
             </div>
+            <ImageUrlInput
+              label="Photo URL"
+              value={formData.photoUrl}
+              onChange={(photoUrl) => setFormData((current) => ({ ...current, photoUrl }))}
+              inputClassName="w-full px-4 py-3 border border-slate-200 rounded-2xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/20"
+            />
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="space-y-1">
                 <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Display Order</label>

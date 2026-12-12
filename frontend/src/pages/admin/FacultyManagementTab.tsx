@@ -4,6 +4,7 @@ import { apiUrl } from '../../utils/api';
 import { apiFetch, safeJson } from '../../utils/http';
 import { Plus, Edit, Trash2, Save, CheckCircle, AlertCircle, Users, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 
 export function FacultyManagementTab() {
   const { token } = useAdminAuth();
@@ -52,6 +53,7 @@ export function FacultyManagementTab() {
       setEditingFaculty(faculty);
       setFormData({
         ...faculty,
+        photoUrl: faculty.photoUrl || faculty.photo || '',
         expertise: Array.isArray(faculty.expertise) ? faculty.expertise.join(', ') : (faculty.expertise || '')
       });
     } else {
@@ -82,8 +84,13 @@ export function FacultyManagementTab() {
     try {
       const payload = {
         ...formData,
+        photoUrl: formData.photoUrl.trim(),
         expertise: formData.expertise.split(',').map(s => s.trim()).filter(Boolean)
       };
+      if (/^(blob:|data:|file:)/i.test(payload.photoUrl)) {
+        alert('A temporary local image cannot be saved. Upload the image or enter a permanent URL.');
+        return;
+      }
 
       const url = editingFaculty ? `/api/faculties/${editingFaculty._id}` : '/api/faculties';
       const method = editingFaculty ? 'PUT' : 'POST';
@@ -98,8 +105,15 @@ export function FacultyManagementTab() {
       }, 'FacultyTab submit');
 
       if (res.ok) {
+        const result = await safeJson<any>(res, 'FacultyTab save response');
+        const savedPhotoUrl = String(result.faculty?.photoUrl || result.faculty?.photo || '').trim();
+        if (savedPhotoUrl !== payload.photoUrl) {
+          alert('Faculty was not confirmed with the selected image URL. Your changes remain in the form; please retry.');
+          return;
+        }
+
         setIsModalOpen(false);
-        fetchFaculties();
+        void fetchFaculties();
         window.dispatchEvent(new Event('cms-updated'));
       } else {
         const err = await safeJson<any>(res, 'FacultyTab error').catch(() => ({}));
@@ -285,8 +299,12 @@ export function FacultyManagementTab() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[11px] uppercase tracking-wider text-slate-500">Photo URL</label>
-                  <input type="url" className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-mono" value={formData.photoUrl} onChange={e => setFormData({...formData, photoUrl: e.target.value})} />
+                  <ImageUrlInput
+                    label="Photo URL"
+                    value={formData.photoUrl || ''}
+                    onChange={(photoUrl) => setFormData((current) => ({ ...current, photoUrl }))}
+                    inputClassName="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg font-mono"
+                  />
                 </div>
                 <div className="space-y-1">
                   <label className="text-[11px] uppercase tracking-wider text-slate-500">Display Order</label>

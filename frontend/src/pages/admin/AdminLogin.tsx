@@ -4,7 +4,7 @@ import { useAdminAuth } from '../../context/AdminAuthContext';
 import { Scale, Lock, Mail, Eye, EyeOff, AlertTriangle, ShieldCheck, ChevronRight } from 'lucide-react';
 
 export function AdminLogin() {
-  const { login, simulateLogin, isAuthenticated, isFirebaseConfigured, isProduction, error, isLoading } = useAdminAuth();
+  const { login, simulateLogin, isAuthenticated, isFirebaseConfigured, isProduction, canSimulateLogin, error, isLoading } = useAdminAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -68,12 +68,12 @@ export function AdminLogin() {
                 <p className="text-[11px] text-amber-700 font-medium leading-relaxed mt-1">
                   {isProduction 
                     ? "Critical Error: Firebase environment variables are missing in production. Please check your AI Studio Settings."
-                    : "The client-side Firebase environment variables are empty. To preview the CMS and fully manage notices, settings, and leaders right now, use our developer simulation mode."
+                    : "The client-side Firebase environment variables are missing. Configure them in the repository root .env file and restart the frontend."
                   }
                 </p>
               </div>
             </div>
-            {!isProduction && (
+            {canSimulateLogin && !isProduction && (
               <button
                 id="btn-simulate-login"
                 type="button"

@@ -29,6 +29,7 @@ import { signalCmsUpdated } from '../../utils/cmsSync';
 import { COURSES } from '../../constants/data';
 import { apiUrl } from '../../utils/api';
 import { apiFetch, safeJson } from '../../utils/http';
+import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 
 export function CMSManagement() {
   const { settings, refreshData } = useData();
@@ -313,6 +314,18 @@ export function CMSManagement() {
     }
 
     const stringValue = typeof value === 'string' ? value : (value ? String(value) : '');
+
+    const imageFields = new Set(['heroBackgroundUrl', 'aboutImageUrl']);
+    if (!isTextarea && imageFields.has(path)) {
+      return (
+        <ImageUrlInput
+          label={label}
+          value={stringValue}
+          onChange={(nextValue) => handleInputChange(path, nextValue)}
+          inputClassName="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/50 outline-none text-sm"
+        />
+      );
+    }
 
     return (
       <div className="space-y-2">
@@ -664,17 +677,16 @@ export function CMSManagement() {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-700 mb-2">Image URL</label>
-                          <input
-                            type="url"
-                            placeholder="Direct image link"
+                          <ImageUrlInput
+                            label="Course Image URL"
                             value={course.imageUrl || ''}
-                            onChange={(e) => {
-                              const updated = [...formData.courses];
-                              updated[idx].imageUrl = e.target.value;
-                              handleInputChange('courses', updated);
-                            }}
-                            className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                            onChange={(imageUrl) => setFormData((current) => ({
+                              ...current,
+                              courses: current.courses.map((currentCourse, courseIndex) =>
+                                courseIndex === idx ? { ...currentCourse, imageUrl } : currentCourse
+                              ),
+                            }))}
+                            inputClassName="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
                           />
                         </div>
                         <div>

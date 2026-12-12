@@ -32,12 +32,16 @@ export const updateManager = async (req: AuthenticatedRequest, res: Response): P
       return;
     }
 
-    const updatedManager = await storage.updateManager({
+    const updateData: Record<string, unknown> = {
       name,
       designation,
-      message,
-      googleDrivePhotoUrl: googleDrivePhotoUrl || ''
-    });
+      message
+    };
+    if (typeof googleDrivePhotoUrl === 'string') {
+      updateData.googleDrivePhotoUrl = googleDrivePhotoUrl;
+    }
+
+    const updatedManager = await storage.updateManager(updateData);
 
     const deploymentTriggered = storage.isMongoConnected()
       ? await triggerVercelDeployment('Manager Message')

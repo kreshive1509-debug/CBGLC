@@ -4,7 +4,7 @@ Date: 2026-07-19
 
 ## Scope
 
-Frontend (`src/`), backend (`backend/`, `server.ts`), runtime configuration, and reachable Git history were reviewed. Dependency source directories and generated output were excluded from secret scanning.
+Frontend (`frontend/src/`), server modules (`frontend/server/`), Vercel functions (`frontend/api/`), runtime configuration, and reachable Git history were reviewed. Dependency source directories and generated output were excluded from secret scanning.
 
 ## Secrets found
 
@@ -12,7 +12,7 @@ Frontend (`src/`), backend (`backend/`, `server.ts`), runtime configuration, and
 - **Critical — JWT signing secret** was committed in `.env.example` and in the same initial commit.
 - **High — Firebase web configuration and an OAuth client ID** were committed in `firebase-applet-config.json`.
 - **Medium — Google Apps Script deployment URL** was committed in `.env.example`.
-- The local `.env` file is present but correctly ignored. Its contents were not printed, changed, or added to Git.
+- The local `frontend/.env` file is present but correctly ignored. Its contents were not printed or added to Git.
 
 Firebase web configuration values are public client identifiers rather than authentication secrets, but they are now placeholders in committed templates as requested. Firebase security rules and API-key restrictions remain essential.
 
@@ -22,24 +22,24 @@ Firebase web configuration values are public client identifiers rather than auth
 - Replaced the tracked Firebase applet config values with placeholders.
 - Ensured `.env` is explicitly ignored by Git; `.env` already exists locally and was left intact.
 - Confirmed MongoDB, SMTP, Firebase Admin, and client Firebase code read from environment variables.
-- Removed the backend fallback to `VITE_FIREBASE_PROJECT_ID`; Firebase Admin now reads only server-side `FIREBASE_PROJECT_ID`.
+- Removed the Firebase Admin fallback to `VITE_FIREBASE_PROJECT_ID`; Firebase Admin now reads only server-side `FIREBASE_PROJECT_ID`.
 - Removed project/config and error-detail logging that could disclose sensitive runtime information.
 - Removed Firebase token verification details from HTTP responses.
 - Added production CORS origin restriction using `APP_URL`, Helmet CSP, a JSON body limit, and generic production error responses.
-- Added a server-only Firebase Admin credential path (`GOOGLE_APPLICATION_CREDENTIALS`) to `.env.example`.
+- Added a server-only Firebase Admin credential path (`GOOGLE_APPLICATION_CREDENTIALS`) to `frontend/.env.example`.
 
 ## Files affected
 
-- `.env.example`
+- `frontend/.env.example`
 - `.gitignore`
 - `firebase-applet-config.json`
-- `server.ts`
-- `backend/config/db.ts`
-- `backend/config/firebase.ts`
-- `backend/controllers/admission.controller.ts`
-- `backend/middlewares/authMiddleware.ts`
-- `backend/utils/googleSheets.ts`
-- `src/context/AdminAuthContext.tsx`
+- `frontend/server/server.ts`
+- `frontend/server/config/db.ts`
+- `frontend/server/config/firebase.ts`
+- `frontend/server/controllers/admission.controller.ts`
+- `frontend/server/middlewares/authMiddleware.ts`
+- `frontend/server/utils/googleSheets.ts`
+- `frontend/src/context/AdminAuthContext.tsx`
 
 ## History remediation and rotation
 
@@ -58,11 +58,12 @@ The MongoDB password and JWT secret were committed in the initial commit, so rem
 - Keep Firebase Admin service-account files outside the repository and grant the minimum IAM roles.
 - Ensure Firebase Auth authorized domains and Firestore/Storage security rules are restrictive.
 - The development simulation login is blocked in production; retain `NODE_ENV=production` in deployment.
-- The project’s local JSON database fallback is suitable only for development. Do not deploy it with writable persistent data or production credentials absent.
+- The frontend retains existing display defaults in `DataContext` for API failures. These defaults were not used for API or database verification; no server-side JSON database fallback is part of the migrated runtime.
 - Add automated secret scanning (for example, GitHub secret scanning, Gitleaks, or TruffleHog) to CI and enable dependency updates.
 
 ## Verification
 
-- A post-remediation tracked-file scan found no MongoDB credentials, Firebase API-key patterns, Apps Script deployment URLs, populated JWT secrets, SMTP passwords, client secrets, or private keys.
-- `.env` is confirmed ignored by `.gitignore`.
-- The TypeScript check was started but the local process did not complete before the tool timeout; manually run `npm run lint` before deployment.
+- The frontend and migrated server TypeScript checks passed, the two image-upload unit tests passed, and the production frontend build completed.
+- Local homepage, health endpoints, selected MongoDB-backed reads, and concurrent reads returned successfully; no database writes were performed.
+- A scan of built browser assets found none of the configured private environment values.
+- `frontend/.env` is confirmed ignored by `.gitignore`. Successful sign-in with the existing admin account and external ImgBB/SMTP/Sheets operations still require manual verification with the respective accounts and credentials.

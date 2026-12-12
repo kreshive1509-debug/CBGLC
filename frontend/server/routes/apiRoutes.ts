@@ -68,6 +68,7 @@ import facultyRoutes from './facultyRoutes';
 import documentRoutes from './documentRoutes';
 import { verifyFirebaseToken } from '../middlewares/authMiddleware';
 import { isMongoConnected } from '../config/db';
+import { uploadImage } from '../controllers/imageUploadController';
 
 const router = Router();
 
@@ -114,6 +115,7 @@ router.get('/visitor-counter', getVisitorCounter);
 router.post('/enquiries', createEnquiry);
 router.post('/admission', createEnquiry);
 router.post('/contact', createContactMessage);
+router.post('/upload/image', verifyFirebaseToken, uploadImage);
 router.use('/admission-settings', admissionSettingsRoutes);
 router.post(
   '/visitor',

@@ -7,6 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { signalCmsUpdated } from '../../utils/cmsSync';
 import { apiUrl } from '../../utils/api';
 import { apiFetch, safeJson } from '../../utils/http';
+import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 
 export function WebsiteSettingsPage() {
   const { settings, refreshData } = useData();
@@ -108,6 +109,18 @@ export function WebsiteSettingsPage() {
   };
 
   const renderField = (label: string, field: keyof typeof formData, type: 'text' | 'textarea' | 'select' | 'checkbox' = 'text', options?: string[]) => {
+    const imageFields = ['logoUrl', 'heroBackgroundUrl', 'splashBackgroundImageUrl', 'splashLogoUrl', 'faviconUrl', 'ogImageUrl'];
+    if (type === 'text' && imageFields.includes(String(field))) {
+      return (
+        <ImageUrlInput
+          label={label}
+          value={String(formData[field] || '')}
+          onChange={(value) => handleInputChange(field, value)}
+          inputClassName="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-sm"
+        />
+      );
+    }
+
     return (
       <div className="space-y-1">
         <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">{label}</label>
@@ -379,6 +392,8 @@ export function WebsiteSettingsPage() {
                     <div className="md:col-span-2">{renderField('Meta Title', 'metaTitle')}</div>
                     <div className="md:col-span-2">{renderField('Meta Description', 'metaDescription', 'textarea')}</div>
                     <div className="md:col-span-2">{renderField('Meta Keywords', 'metaKeywords', 'textarea')}</div>
+                    {renderField('Favicon Image URL', 'faviconUrl')}
+                    {renderField('Open Graph Image URL', 'ogImageUrl')}
                   </>
                 )}
               </div>

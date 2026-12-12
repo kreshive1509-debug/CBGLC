@@ -37,6 +37,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { apiUrl } from '../../utils/api';
 import { formatAdminTimestamp, formatIndianNumber } from '../../utils/formatters';
 import { apiFetch, safeJson } from '../../utils/http';
+import { ImageUrlInput } from '../../components/admin/ImageUrlInput';
 
 export function AdminDashboard() {
   const { user, token, logout, isSimulated } = useAdminAuth();
@@ -295,7 +296,6 @@ export function AdminDashboard() {
     setConfirmDeleteId(null);
     
     try {
-      console.log(`Attempting to delete notice with ID: ${id}`);
       const res = await apiFetch(apiUrl(`/api/notices/${id}`), {
         method: 'DELETE',
         headers: getAuthHeaders()
@@ -983,13 +983,11 @@ export function AdminDashboard() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Google Drive Photo URL</label>
-                    <input
-                      type="url"
-                      placeholder="https://drive.google.com/file/d/..."
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-mono focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                    <ImageUrlInput
+                      label="Founder Photo URL"
                       value={founderForm.googleDrivePhotoUrl}
-                      onChange={(e) => setFounderForm({ ...founderForm, googleDrivePhotoUrl: e.target.value })}
+                      onChange={(googleDrivePhotoUrl) => setFounderForm((current) => ({ ...current, googleDrivePhotoUrl }))}
+                      inputClassName="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-mono focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                     />
                   </div>
 
@@ -1046,13 +1044,11 @@ export function AdminDashboard() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Google Drive Photo URL</label>
-                    <input
-                      type="url"
-                      placeholder="https://drive.google.com/file/d/..."
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-mono focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                    <ImageUrlInput
+                      label="Manager Photo URL"
                       value={managerForm.googleDrivePhotoUrl}
-                      onChange={(e) => setManagerForm({ ...managerForm, googleDrivePhotoUrl: e.target.value })}
+                      onChange={(googleDrivePhotoUrl) => setManagerForm((current) => ({ ...current, googleDrivePhotoUrl }))}
+                      inputClassName="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 font-mono focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                     />
                   </div>
 
@@ -1186,13 +1182,11 @@ export function AdminDashboard() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[11px] uppercase tracking-wider text-slate-500">Google Drive Logo URL</label>
-                    <input
-                      type="url"
-                      placeholder="https://drive.google.com/file/d/..."
-                      className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono"
+                    <ImageUrlInput
+                      label="Logo URL"
                       value={settingsForm.logoUrl}
-                      onChange={(e) => setSettingsForm({ ...settingsForm, logoUrl: e.target.value })}
+                      onChange={(logoUrl) => setSettingsForm({ ...settingsForm, logoUrl })}
+                      inputClassName="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 font-mono"
                     />
                   </div>
 
