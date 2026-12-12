@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { getAuth } from 'firebase-admin/auth';
 import { getFirebaseAdmin } from '../config/firebase.js';
 
 export interface AuthenticatedRequest extends Request {
@@ -47,7 +48,6 @@ export const verifyFirebaseToken = async (
     }
 
     try {
-      const { getAuth } = await import('firebase-admin/auth');
       const decodedToken = await getAuth(admin).verifyIdToken(token);
       req.user = decodedToken;
       next();
