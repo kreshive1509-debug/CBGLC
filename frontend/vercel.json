@@ -20,7 +20,11 @@
     },
     {
       "source": "/api",
-      "destination": "/api/index"
+      "destination": "/api/index?__cbgl_original_api_path=/api"
+    },
+    {
+      "source": "/api/:path((?!index(?:/|$)).*)",
+      "destination": "/api/index?__cbgl_original_api_path=/api/:path"
     },
     {
       "source": "/",
