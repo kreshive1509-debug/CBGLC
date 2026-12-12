@@ -1,6 +1,6 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface IAcademicDocument extends Document {
+export interface IAcademicDocument {
   title: string;
   description: string;
   category: string;
@@ -18,7 +18,7 @@ export interface IAcademicDocument extends Document {
   updatedAt: Date;
 }
 
-const AcademicDocumentSchema: Schema = new Schema(
+const AcademicDocumentSchema = new Schema<IAcademicDocument>(
   {
     title: { type: String, required: true, trim: true },
     description: { type: String, trim: true, default: '' },
@@ -43,4 +43,8 @@ const AcademicDocumentSchema: Schema = new Schema(
   }
 );
 
-export default mongoose.models.AcademicDocument || mongoose.model<IAcademicDocument>('AcademicDocument', AcademicDocumentSchema);
+const AcademicDocument = mongoose.models.AcademicDocument
+  ? mongoose.model<IAcademicDocument>('AcademicDocument')
+  : mongoose.model<IAcademicDocument>('AcademicDocument', AcademicDocumentSchema);
+
+export default AcademicDocument;

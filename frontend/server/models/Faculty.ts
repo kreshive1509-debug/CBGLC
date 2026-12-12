@@ -1,6 +1,6 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface IFaculty extends Document {
+export interface IFaculty {
   kind: 'faculty' | 'splash';
   name?: string;
   designation?: string;
@@ -24,9 +24,11 @@ export interface IFaculty extends Document {
   overlayColor?: string;
   overlayOpacity?: number;
   maxDuration?: number;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
-const FacultySchema: Schema = new Schema(
+const FacultySchema = new Schema<IFaculty>(
   {
     kind: { type: String, enum: ['faculty', 'splash'], default: 'faculty', trim: true },
     name: { type: String, trim: true, default: '' },
@@ -57,4 +59,8 @@ const FacultySchema: Schema = new Schema(
   }
 );
 
-export default mongoose.models.Faculty || mongoose.model<IFaculty>('Faculty', FacultySchema);
+const Faculty = mongoose.models.Faculty
+  ? mongoose.model<IFaculty>('Faculty')
+  : mongoose.model<IFaculty>('Faculty', FacultySchema);
+
+export default Faculty;

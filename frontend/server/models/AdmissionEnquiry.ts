@@ -1,6 +1,6 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface IAdmissionEnquiry extends Document {
+export interface IAdmissionEnquiry {
   fullName: string;
   mobileNumber: string;
   email: string;
@@ -16,7 +16,7 @@ export interface IAdmissionEnquiry extends Document {
   updatedAt: Date;
 }
 
-const AdmissionEnquirySchema: Schema = new Schema(
+const AdmissionEnquirySchema = new Schema<IAdmissionEnquiry>(
   {
     fullName: { type: String, required: true, trim: true },
     mobileNumber: { type: String, required: true },
@@ -39,4 +39,8 @@ const AdmissionEnquirySchema: Schema = new Schema(
   }
 );
 
-export default mongoose.models.AdmissionEnquiry || mongoose.model<IAdmissionEnquiry>('AdmissionEnquiry', AdmissionEnquirySchema);
+const AdmissionEnquiry = mongoose.models.AdmissionEnquiry
+  ? mongoose.model<IAdmissionEnquiry>('AdmissionEnquiry')
+  : mongoose.model<IAdmissionEnquiry>('AdmissionEnquiry', AdmissionEnquirySchema);
+
+export default AdmissionEnquiry;

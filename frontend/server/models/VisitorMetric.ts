@@ -1,7 +1,7 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 import type { VisitorBucketType } from '../utils/visitor';
 
-export interface IVisitorMetric extends Document {
+export interface IVisitorMetric {
   metricType: VisitorBucketType;
   bucketKey: string;
   count: number;
@@ -18,4 +18,8 @@ const VisitorMetricSchema = new Schema<IVisitorMetric>(
 
 VisitorMetricSchema.index({ metricType: 1, bucketKey: 1 }, { unique: true });
 
-export default mongoose.models.VisitorMetric || mongoose.model<IVisitorMetric>('VisitorMetric', VisitorMetricSchema);
+const VisitorMetric = mongoose.models.VisitorMetric
+  ? mongoose.model<IVisitorMetric>('VisitorMetric')
+  : mongoose.model<IVisitorMetric>('VisitorMetric', VisitorMetricSchema);
+
+export default VisitorMetric;

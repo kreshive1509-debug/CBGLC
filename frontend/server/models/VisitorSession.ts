@@ -1,10 +1,12 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface IVisitorSession extends Document {
+export interface IVisitorSession {
   visitorHash: string;
   source: string;
   firstSeenAt: Date;
   lastSeenAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 const VisitorSessionSchema = new Schema<IVisitorSession>(
@@ -17,4 +19,8 @@ const VisitorSessionSchema = new Schema<IVisitorSession>(
   { timestamps: true }
 );
 
-export default mongoose.models.VisitorSession || mongoose.model<IVisitorSession>('VisitorSession', VisitorSessionSchema);
+const VisitorSession = mongoose.models.VisitorSession
+  ? mongoose.model<IVisitorSession>('VisitorSession')
+  : mongoose.model<IVisitorSession>('VisitorSession', VisitorSessionSchema);
+
+export default VisitorSession;

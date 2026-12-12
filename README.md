@@ -43,7 +43,7 @@ Configure production and preview variables from `frontend/.env.example` in Verce
 
 ## Environment and integrations
 
-`frontend/.env` is the one local environment file and is Git-ignored. `frontend/.env.example` documents each variable, its purpose, source, requirement, and exposure level. The frontend reads only `VITE_` variables; the serverless functions read private configuration from `process.env`.
+`frontend/.env` is the one local environment file and is Git-ignored. `frontend/.env.example` lists the application variables needed for local setup. The frontend exposes only the Firebase `VITE_` configuration and the development-only auth simulation flag; server-side secrets must never use a `VITE_` prefix.
 
 MongoDB Atlas remains the existing database and schema. Mongoose connection promises are cached for warm serverless invocations; no data migration is performed.
 
@@ -53,19 +53,33 @@ ImgBB uploads use `POST /api/upload/image` with multipart field `image`. The ser
 
 ### Environment variable and credential inventory
 
-| Integration | Variables used by this source | Where to obtain / configure | Notes |
-|---|---|---|---|
-| MongoDB Atlas | `MONGODB_URI` | Atlas > Database > Connect > Drivers | Required server-side secret. Include the existing database name in the URI; there is no separate database-name variable. |
-| Firebase Client | `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` | Existing Firebase project > Project settings > General > Web app | Public browser configuration only. No `VITE_FIREBASE_MEASUREMENT_ID` is read by the current app. |
-| Firebase Admin | `FIREBASE_PROJECT_ID` | Same existing Firebase project settings | Required for ID-token verification. Current code does not read `FIREBASE_PRIVATE_KEY` or `FIREBASE_CLIENT_EMAIL`; do not add them to frontend variables. |
-| ImgBB | `IMGBB_API_KEY` | Existing ImgBB account > API page | Required server-side secret for uploads. |
-| SMTP / Nodemailer | `SMTP_HOST`, `SMTP_PORT`, `SMTP_EMAIL`, `SMTP_PASSWORD`, `COLLEGE_EMAIL` | Email provider's SMTP settings | The implementation uses `SMTP_EMAIL` as both auth user and sender, and `SMTP_PASSWORD` for the password. It does not use `SMTP_USER`, `SMTP_PASS`, or `SMTP_FROM`. Port defaults to 587. |
-| Google Sheets | `GOOGLE_APPLICATION_CREDENTIALS` (ambient ADC/file path) | Google Cloud Console > IAM & Admin > Service Accounts | The sheet ID and enabled flag are stored in the existing MongoDB Settings record. The current source uses Google Auth ADC; `GOOGLE_SCRIPT_WEBAPP_URL` is a legacy variable and is not read. A credential file must not be committed. |
-| Vercel deployment hooks | `VERCEL_DEPLOY_HOOK_URL`, `VERCEL_DEPLOY_TIMEOUT_MS` | Vercel project > Settings > Git > Deploy Hooks | Hook URL is an optional server-side secret; timeout defaults to 10000 ms. |
-| Other / legacy values | `APP_URL`, `FRONTEND_URL`, `CORS_ORIGIN`, `NODE_ENV`, `DISABLE_HMR`, `VISITOR_TIMEZONE`, `VISITOR_HASH_SECRET`, `JWT_SECRET`, `ENABLE_AUTH_SIMULATION`, `VITE_ENABLE_AUTH_SIMULATION` | Site origin / local runtime settings | `APP_URL` controls production CORS. Simulation remains disabled unless explicitly enabled in localhost development on both sides. |
-| Unused legacy values | `SESSION_SECRET`, `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Their respective providers, if reintroduced | These names existed in the prior local environment but have no references in current source; they are not required for this app. Maps currently use static links/embeds and need no Maps API key. |
+| Variables | Code reference | Purpose and production recommendation |
+|---|---|---|
+| `MONGODB_URI` | `frontend/server/config/db.ts` | **Required.** Server-only URI for the existing MongoDB database. |
+| `FIREBASE_PROJECT_ID` | `frontend/server/config/firebase.ts`; `frontend/server/middlewares/authMiddleware.ts` | **Required** for Firebase Admin initialization and ID-token verification. |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` | `frontend/src/context/AdminAuthContext.tsx` | **Required** public Firebase Web App configuration for browser sign-in. These values are bundled into the frontend; do not put private credentials here. |
+| `IMGBB_API_KEY` | `frontend/server/utils/imageUpload.ts` | Optional integration; required to upload images. Server-side secret only. |
+| `SMTP_HOST`, `SMTP_EMAIL`, `SMTP_PASSWORD`, `COLLEGE_EMAIL` | `frontend/server/controllers/contactController.ts`; `frontend/server/controllers/admission.controller.ts` | Optional email integration; all four are needed to send notifications. Keep credentials server-side. |
+| `SMTP_PORT` | Same SMTP controllers | Optional; defaults to `587`. |
+| `APP_URL` | `frontend/server/server.ts` | Set to the deployed frontend origin when it is not already covered by the built-in CORS origins. |
+| `FRONTEND_URL`, `CORS_ORIGIN` | `frontend/server/server.ts` | Optional additional allowed CORS origins; `CORS_ORIGIN` accepts comma-separated origins. |
+| `NODE_ENV` | `frontend/server/server.ts`; `frontend/server/middlewares/authMiddleware.ts` | Vercel supplies deployment mode. Use `development` locally; do not override Vercel's production value. |
+| `DISABLE_HMR` | `frontend/vite.config.ts` | Optional local Vite setting; development only. |
+| `ENABLE_AUTH_SIMULATION`, `VITE_ENABLE_AUTH_SIMULATION` | `frontend/server/middlewares/authMiddleware.ts`; `frontend/src/context/AdminAuthContext.tsx` | Development-only opt-ins. Keep unset/false in production; simulation is also restricted to localhost. |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Google Auth Application Default Credentials resolution used by `frontend/server/utils/googleSheets.ts` | Optional for Google Sheets when enabled in MongoDB Settings. It must identify credentials accessible to the runtime; a local file path alone is not a portable Vercel credential setup. Never commit a service-account JSON file. |
+| `VERCEL_DEPLOY_HOOK_URL` | `frontend/server/utils/vercelDeployment.ts`; called by content/settings mutation controllers | Optional server-side hook secret. Set it only if those mutations should trigger a Vercel deployment; without it, data saves continue but no deployment is triggered. |
+| `VERCEL_DEPLOY_TIMEOUT_MS` | Same deployment utility | Optional hook timeout; defaults to `10000` ms and matters only when a hook URL is configured. |
+| `VISITOR_TIMEZONE` | `frontend/server/utils/visitor.ts` | Optional visitor-metric timezone; defaults to `Asia/Kolkata`. |
+| `VISITOR_HASH_SECRET` | Same visitor utility | Optional in code, but set explicitly in production for stable, private visitor hashes. |
+| `JWT_SECRET` | Same visitor utility | Optional legacy fallback for `VISITOR_HASH_SECRET`; this application does not currently use it for JWT signing. Prefer `VISITOR_HASH_SECRET`. |
+| `VERCEL` | `frontend/server/utils/rateLimitKey.ts` | Vercel platform-provided flag used to select the forwarded-client-IP fallback. Do not configure manually. |
+| Vite `MODE`, `DEV`, `PROD` | `frontend/src/context/AdminAuthContext.tsx`; `frontend/src/utils/http.ts` | Vite-provided build/runtime metadata, not user-configured environment variables. |
 
-Set variables separately in Vercel Project Settings > Environment Variables for each environment where they are needed. Configure the `VITE_FIREBASE_*` public values in Production and Preview; keep all MongoDB, ImgBB, SMTP, Google service-account, and deploy-hook credentials server-side. Set `APP_URL` to the exact frontend origin in each deployment. Do not upload `.env` to Vercel or copy secrets into `VITE_` variables. Google Sheets additionally requires a spreadsheet ID and enable flag in the existing admin Settings record; the current local record has not enabled that integration.
+`frontend/.env.example` intentionally omits unused names. The prior local environment also contained `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`, `GOOGLE_SCRIPT_WEBAPP_URL`, `SESSION_SECRET`, `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, `RAZORPAY_KEY_ID`, and `RAZORPAY_KEY_SECRET`; none is read by current application source. Remove these from deployment settings only after confirming no external tooling depends on them. `FIREBASE_PRIVATE_KEY` and `FIREBASE_CLIENT_EMAIL` are also not read by this source.
+
+Set variables separately in Vercel Project Settings > Environment Variables for the environments where they are needed. Set `APP_URL` to the exact frontend origin when required, configure public Firebase values for Production and Preview, and keep MongoDB, ImgBB, SMTP, Google credentials, and deployment-hook values server-side. Do not upload `.env` to Vercel or copy secrets into `VITE_` variables. Google Sheets additionally requires a spreadsheet ID and enable flag in the existing MongoDB Settings record.
+
+No scheduled-task implementation or Vercel `crons` configuration was found, so there is currently no task requiring migration to Vercel Cron Jobs. The Vercel configuration contains function duration and rewrite settings only.
 
 ## Migration verification notes
 

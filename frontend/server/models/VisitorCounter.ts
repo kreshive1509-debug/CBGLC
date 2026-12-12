@@ -1,8 +1,10 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
 
-export interface IVisitorCounter extends Document {
+export interface IVisitorCounter {
   key: string;
   totalVisitors: number;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 const VisitorCounterSchema = new Schema<IVisitorCounter>(
@@ -13,4 +15,8 @@ const VisitorCounterSchema = new Schema<IVisitorCounter>(
   { timestamps: true }
 );
 
-export default mongoose.models.VisitorCounter || mongoose.model<IVisitorCounter>('VisitorCounter', VisitorCounterSchema);
+const VisitorCounter = mongoose.models.VisitorCounter
+  ? mongoose.model<IVisitorCounter>('VisitorCounter')
+  : mongoose.model<IVisitorCounter>('VisitorCounter', VisitorCounterSchema);
+
+export default VisitorCounter;

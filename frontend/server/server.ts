@@ -7,6 +7,7 @@ import { rateLimit } from "express-rate-limit";
 import { connectDB } from "./config/db";
 import { initFirebase } from "./config/firebase";
 import apiRoutes from "./routes/apiRoutes";
+import { getRateLimitKey } from "./utils/rateLimitKey";
 
 if (process.env.NODE_ENV !== 'production') {
   dotenv.config({ path: path.resolve(process.cwd(), '.env') });
@@ -82,6 +83,7 @@ export async function createApp(): Promise<express.Express> {
   app.use('/api', rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 500,
+    keyGenerator: getRateLimitKey,
     standardHeaders: true,
     legacyHeaders: false,
     skip: (req) => req.method === 'OPTIONS',

@@ -1,7 +1,7 @@
 import { Response } from 'express';
 import { isMongoConnected } from '../config/db';
 import { AuthenticatedRequest } from '../middlewares/authMiddleware';
-import Faculty from '../models/Faculty';
+import Faculty, { type IFaculty } from '../models/Faculty';
 import { normalizeFacultyPayload, serializeFacultyRecord } from '../utils/facultyPayload';
 
 const DEFAULT_SPLASH_CONFIG = {
@@ -172,7 +172,7 @@ export const updateSplashScreenConfig = async (req: AuthenticatedRequest, res: R
     }
 
     let splash = await Faculty.findOne({ kind: 'splash' });
-    const existing = splash?.toObject() ?? {};
+    const existing: Partial<IFaculty> = splash?.toObject() ?? {};
     const payload = normalizeFacultyPayload(req.body, existing);
     const nextConfig = {
       ...DEFAULT_SPLASH_CONFIG,
