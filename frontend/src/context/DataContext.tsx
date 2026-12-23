@@ -191,7 +191,7 @@ const fallbackSettings: WebsiteSettings = {
   aboutTitle: "A Legacy Of Academic Jurisprudence",
   aboutSubtitle: "About Chandra Bhanu Gupta College",
   aboutDescription: "A premium law institute nurturing advocates, judicial officers, and socially responsible citizens through rigorous legal education and practical training.",
-  aboutImageUrl: "https://i.ibb.co/kVfQTY6f/L.jpg" alt="Library" border="0"",
+  aboutImageUrl: "https://i.ibb.co/kVfQTY6f/L.jpg",
   aboutHighlights: [
     { id: "1", text: "BCI Approved", icon: "" },
     { id: "2", text: "Lucknow University Affiliation", icon: "" },
