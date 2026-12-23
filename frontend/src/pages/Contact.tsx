@@ -349,7 +349,7 @@ export const Contact: React.FC = () => {
           <SectionHeading
             badge="Navigation & Routes"
             title="Locate Us On The Map"
-            subtitle="Plan your drive to Sector C, Chandrawal, Lucknow. Easily accessible via public transit."
+            subtitle="Plan your drive to  Chandrawal, Lucknow. Easily accessible via public transit."
           />
 
           <div className="bg-slate-200/60 rounded-3xl h-[450px] overflow-hidden border border-slate-200/80 relative shadow-xs mt-10">
@@ -374,7 +374,7 @@ export const Contact: React.FC = () => {
                         </p>
                         <div className="flex gap-4 justify-center mt-5">
                             <a
-                            href={settings.googleMapUrl || `https://maps.google.com/?q=${settings.collegeName}+Lucknow`}
+                            href={settings.googleMapUrl || `https://maps.app.goo.gl/vSXobhN2vQMdGGpu8`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 bg-primary hover:bg-primary-light text-white text-[11px] font-bold uppercase tracking-wider py-2.5 px-5 rounded-lg shadow-sm"
