@@ -166,12 +166,12 @@ const fallbackSettings: WebsiteSettings = {
   youtube: "https://youtube.com/cbglawcollege",
   twitter: "https://twitter.com/cbglawcollege",
   admissionStatus: "Open",
-  academicSession: "2026-27",
+  academicSession: "2027-28",
   admissionMessage: "Admissions Open",
   breakingNewsStatus: false,
   breakingNewsText: "Admissions Open",
   breakingNewsMessages: [
-    { id: "1", text: "Admissions Open for the academic session 2026-27", speed: 1, order: 1 }
+    { id: "1", text: "Admissions Open for the academic session 2027-28", speed: 1, order: 1 }
   ],
   heroBackgroundUrl: "",
   heroTitle: COLLEGE_INFO.name,
@@ -191,7 +191,7 @@ const fallbackSettings: WebsiteSettings = {
   aboutTitle: "A Legacy Of Academic Jurisprudence",
   aboutSubtitle: "About Chandra Bhanu Gupta College",
   aboutDescription: "A premium law institute nurturing advocates, judicial officers, and socially responsible citizens through rigorous legal education and practical training.",
-  aboutImageUrl: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+  aboutImageUrl: "https://i.ibb.co/kVfQTY6f/L.jpg" alt="Library" border="0"",
   aboutHighlights: [
     { id: "1", text: "BCI Approved", icon: "" },
     { id: "2", text: "Lucknow University Affiliation", icon: "" },
