@@ -123,7 +123,7 @@ export const Footer: React.FC = () => {
                   className="mt-2 text-gold hover:text-gold-dark text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors text-left cursor-pointer"
                 >
                   <FileText className="w-4 h-4" />
-                  <span>Apply For Admissions {currentYear}</span>
+                  <span>Apply For Admissions 2027-28</span>
                 </button>
               </li>
             </ul>
