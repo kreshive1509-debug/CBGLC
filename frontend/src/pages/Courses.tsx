@@ -132,7 +132,7 @@ export const Courses: React.FC = () => {
       <section className="relative py-20 bg-slate-950 text-white overflow-hidden">
         <div className="absolute inset-0 select-none pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80"
+            src="https://i.ibb.co/Zz0FpcMd/Court.jpg" alt="Court" border="0""
             alt="Courses at CBG Law"
             className="w-full h-full object-cover opacity-20 filter brightness-75"
             referrerPolicy="no-referrer"
