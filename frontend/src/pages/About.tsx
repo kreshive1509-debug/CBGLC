@@ -122,7 +122,7 @@ export const About: React.FC = () => {
           <div className="lg:col-span-5 lg:order-2">
             <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-4/3 bg-slate-100">
               <img
-                src="https://i.ibb.co/Zz0FpcMd/Court.jp"
+                src="https://i.ibb.co/Zz0FpcMd/Court.jpg"
                 alt="Our History"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -137,13 +137,13 @@ export const About: React.FC = () => {
               align="left"
             />
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed -mt-6">
-              Established in {COLLEGE_INFO.established}, our college carries a profound academic legacy. The institution was set up by visionary legal reformers who identified the urgent need for a dedicated, high-quality law academy in North India. Over the years, the campus has evolved from a small assembly into a fully fledged, multi-acre educational haven in Lucknow's Chandrawal neighborhood.
+              Established in 2026, our college carries a profound academic legacy. The institution was set up by visionary legal reformers who identified the urgent need for a dedicated, high-quality law academy in North India. Over the years, the campus has evolved from a small assembly into a fully fledged, multi-acre educational haven in Lucknow's Chandrawal neighborhood.
             </p>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Named in memory of Dr. Chandra Bhanu Gupta, whose life was a testament to public integrity and education, we have consistently upheld the highest standard of bar parameters. Our history is recorded in the outstanding achievements of our alumni, who now serve as High Court advocates, judicial magistrates, corporate counsels, and policy analysts.
             </p>
             <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
-              <span className="flex items-center gap-1"><History className="w-4 h-4 text-primary" /> Founded: {COLLEGE_INFO.established}</span>
+              <span className="flex items-center gap-1"><History className="w-4 h-4 text-primary" /> Founded: 2026</span>
               <span>•</span>
               <span className="flex items-center gap-1"><GraduationCap className="w-4 h-4 text-primary" /> Over 20 Years of Academic Excellence</span>
             </div>
