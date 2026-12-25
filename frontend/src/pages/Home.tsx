@@ -522,7 +522,7 @@ export const Home: React.FC = () => {
                 className="relative overflow-hidden rounded-2xl shadow-xl aspect-4/3 lg:aspect-square bg-slate-100"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80"
+                  src="https://ibb.co/9mLs0R3L"
                   alt="Students at Law Library"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
