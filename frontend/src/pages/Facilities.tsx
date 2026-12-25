@@ -121,6 +121,7 @@ export const Facilities: React.FC = () => {
                           <p className="mt-4 text-slate-500 text-xs sm:text-sm leading-relaxed bg-slate-50/90 p-4 rounded-2xl border border-slate-100">
                             {fac.details || fac.longDescription}
                           </p>
+                          <div className="mt-5 grid grid-cols-2 gap-3">
                             <span className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> High-speed Wi-Fi
                             </span>
