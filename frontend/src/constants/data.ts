@@ -189,7 +189,7 @@ export const WHY_CHOOSE_US = [
   },
   {
     title: "Interactive Smart Classrooms",
-    description: "Air-conditioned classrooms equipped with touch screen displays, premium audio-visual panels, and ergonomic high-comfort seating.",
+    description: "Touch screen displays, premium audio-visual panels, and ergonomic high-comfort seating.",
     icon: "Tv"
   },
   {
@@ -224,14 +224,14 @@ export const FACILITIES: Facility[] = [
     id: "fac-library",
     title: "Central Law Library",
     description: "A treasure trove of knowledge housing extensive national and international law reporters, journals, and digital legal search portals.",
-    image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+    image: "https://i.ibb.co/kVfQTY6f/L.jpg",
     details: "Our library hosts over 12,000 textbooks, comprehensive collections of All India Reporter (AIR), Supreme Court Cases (SCC), and subscriptions to international law journals. The e-Library wing features 24 computerized desks running premium search engine access."
   },
   {
     id: "fac-mootcourt",
     title: "The Moot Court Room",
     description: "A meticulously designed, wood-paneled court environment where future advocates learn the critical art of oral argumentation and filing.",
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80",
+    image: "https://i.ibb.co/Zz0FpcMd/Court.jpg",
     details: "The Moot Court features a traditional judge's bench, witness boxes, and bar tables. It serves as the primary hub for practical court training, legal simulations, and hosts the annual Chandra Bhanu Gupta National Moot Court Championship."
   },
   {
@@ -245,7 +245,7 @@ export const FACILITIES: Facility[] = [
     id: "fac-seminarhall",
     title: "Air-Conditioned Seminar Hall",
     description: "A modern conference hall with superior acoustics, visual projection technology, and spacious seating for guest lectures and debates.",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
+    image: "https://i.ibb.co/0j1dfbHm/Whats-App-Image-2026-12-22-at-13-40-09.jpg",
     details: "With a comfortable seating capacity of 250+ guests, the Seminar Hall is utilized for regional and national academic symposia, legal workshops, interactive panel discussions, and motivational speech campaigns."
   },
   {
@@ -322,19 +322,19 @@ export const NOTICES: Notice[] = [
 export const GALLERY_IMAGES = [
   {
     id: "g1",
-    url: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
+    url: "https://i.ibb.co/B2w42F9p/F.jpg",
     category: "Campus",
     title: "College Majestic Main Campus Entrance"
   },
   {
     id: "g2",
-    url: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80",
+    url: "https://i.ibb.co/Zz0FpcMd/Court.jpg",
     category: "Moot Court",
     title: "High-End Practice Moot Courtroom"
   },
   {
     id: "g3",
-    url: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+    url: "https://i.ibb.co/kVfQTY6f/L.jpg",
     category: "Academics",
     title: "Central Law Library Research Desk"
   },
@@ -346,7 +346,7 @@ export const GALLERY_IMAGES = [
   },
   {
     id: "g5",
-    url: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80",
+    url: "https://i.ibb.co/39ghkhFF/DSC-5657.jpg",
     category: "Academics",
     title: "Graduation Convocation Ceremony"
   },
