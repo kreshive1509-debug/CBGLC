@@ -364,7 +364,7 @@ export const About: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-4/3 bg-slate-100">
               <img
-                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
+                src="https://i.ibb.co/FqHHZ0Gz/Whats-App-Image-2026-12-14-at-2-14-41-PM.jpg" 
                 alt="Student Development"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
