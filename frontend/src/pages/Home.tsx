@@ -521,8 +521,8 @@ export const Home: React.FC = () => {
                 transition={{ duration: 0.6 }}
                 className="relative overflow-hidden rounded-2xl shadow-xl aspect-4/3 lg:aspect-square bg-slate-100"
               >
-                <img
-                  src="https://ibb.co/9mLs0R3L"
+                 <img
+                  src="https://i.ibb.co/kVfQTY6f/L.jpg"
                   alt="Students at Law Library"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
