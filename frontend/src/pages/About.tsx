@@ -49,7 +49,7 @@ export const About: React.FC = () => {
       <section className="relative py-20 bg-slate-950 text-white overflow-hidden">
         <div className="absolute inset-0 select-none pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1920&q=80"
+            src="https://i.ibb.co/kVfQTY6f/L.jpg"
             alt="About CBG Law College"
             className="w-full h-full object-cover opacity-20 filter brightness-75"
             referrerPolicy="no-referrer"
@@ -105,7 +105,7 @@ export const About: React.FC = () => {
               <div className="absolute -inset-3 border-2 border-dashed border-gold/30 rounded-3xl transform rotate-1 translate-x-2 translate-y-2 pointer-events-none" />
               <div className="relative overflow-hidden rounded-2xl shadow-xl aspect-4/3 bg-slate-100">
                 <img
-                  src={settings.aboutImageUrl || 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80'}
+                  src={settings.aboutImageUrl || 'https://i.ibb.co/B2w42F9p/F.jpg'}
                   alt="CBG Law Campus"
                   className="w-full h-full object-cover hover:scale-103 transition-transform duration-500"
                   referrerPolicy="no-referrer"
@@ -122,7 +122,7 @@ export const About: React.FC = () => {
           <div className="lg:col-span-5 lg:order-2">
             <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-4/3 bg-slate-100">
               <img
-                src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80"
+                src="https://i.ibb.co/Zz0FpcMd/Court.jp"
                 alt="Our History"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -294,7 +294,7 @@ export const About: React.FC = () => {
             <div className="absolute -inset-3 border border-gold/20 rounded-2xl transform rotate-1 translate-x-1 pointer-events-none" />
             <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-4/3 bg-slate-100">
               <img
-                src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80"
+                src="https://i.ibb.co/XMhgb68/Whats-App-Image-2026-12-22-at-13-10-35.jpg"
                 alt="Academic Excellence"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -310,7 +310,7 @@ export const About: React.FC = () => {
           <div className="lg:col-span-5 lg:order-2">
             <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-4/3 bg-slate-100">
               <img
-                src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
+                src="https://i.ibb.co/B2w42F9p/F.jpg"
                 alt="Infrastructure Overview"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -325,7 +325,7 @@ export const About: React.FC = () => {
               align="left"
             />
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed -mt-6">
-              There is no substitute for experiencing an environment designed strictly to inspire professional litigation. Our campus at Sector C, Chandrawal, Lucknow features fully air-conditioned smart classrooms equipped with display panels, touch screens, and high-speed Wi-Fi resources.
+              There is no substitute for experiencing an environment designed strictly to inspire professional litigation. Our campus at Chandrawal, Lucknow features fully air-conditioned smart classrooms equipped with display panels, touch screens, and high-speed Wi-Fi resources.
             </p>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               We host a majestic wood-paneled championship Moot Courtroom, separate student hostels with modern mess facilities, high-speed computerized e-research labs running LexisNexis, and a collegiate sports arena to maintain physical and mental wellness.
